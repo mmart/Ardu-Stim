@@ -137,6 +137,7 @@
    VIPER_96_02, // Dodge Viper 1996-2002 wheel pattern
    THIRTY_SIX_MINUS_TWO_WITH_ONE_CAM, // 36-2 with  1 tooth cam - 2jz-gte VVTI crank pulley + non-vvti cam
    GM_40_OSS, // GM 40 tooth wheel no skips for transmission OSS simulation
+  YAMAHA_FZ6_8P1_NO_CAM,
 
    MAX_WHEELS,
  }WheelType;
@@ -206,6 +207,8 @@
  const char VIPER9602_friendly_name[] PROGMEM = "Dodge Viper V10 1996-2002";
  const char thirty_six_minus_two_with_second_trigger_friendly_name[] PROGMEM = "36-2 with 1 tooth cam";
  const char GM_40_Tooth_Trans_OSS_friendly_name[] PROGMEM = "GM 40 tooth OSS wheel for Transmissions";
+ const char yamaha_fz6_8p1_no_cam_friendly_name[] PROGMEM = "Yamaha FZ6 8-tooth (odd)";
+
 
  /* Very simple 50% duty cycle */
  const unsigned char dizzy_four_cylinder[] PROGMEM = 
@@ -1544,5 +1547,35 @@
       1,0,1,0,1,0,1,0,1,0, // Teeth 31-35
       1,0,1,0,1,0,1,0,1,0, // Teeth 36-40
    };
+
+/*  Yamaha FZ‑series crank – 8 teeth, one tooth advanced 22.5 °
+ *  Normal spacing = 45 ° (9 × 5 ° slices)
+ *  Odd pair        = 25 ° (5 slices)  + 65 ° (13 slices)
+ *  HIGH (1) = tooth present in that 5 ° sector, LOW (0) = gap
+ *  72 slices per revolution  →  144 bytes cover 720 °
+ */
+const unsigned char yamaha_fz6_8p1_no_cam[] PROGMEM = {
+  /* 0 – 360 ° */
+  1,0,0,0,0,0,0,0,0,   /* 0 – 45 °   */
+  1,0,0,0,0,0,0,0,0,   /* 45 – 90 °  */
+  1,0,0,0,0,0,0,0,0,   /* 90 – 135 ° */
+  1,0,0,0,0,0,0,0,0,   /* 135 – 180 °*/
+  1,0,0,0,0,0,0,0,0,   /* 180 – 225 °*/
+  1,0,0,0,0,0,0,0,0,   /* 225 – 270 °*/
+  1,0,0,0,0,                     /* 270 – 295 ° ( short gap 25 ° ) */
+  1,0,0,0,0,0,0,0,0,0,0,0,0,     /* 295 – 360 ° ( long gap 65 ° ) */
+
+  /* 360 – 720 °  – repeat the same 72‑slice pattern */
+  1,0,0,0,0,0,0,0,0,
+  1,0,0,0,0,0,0,0,0,
+  1,0,0,0,0,0,0,0,0,
+  1,0,0,0,0,0,0,0,0,
+  1,0,0,0,0,0,0,0,0,
+  1,0,0,0,0,0,0,0,0,
+  1,0,0,0,0,
+  1,0,0,0,0,0,0,0,0,0,0,0,0
+};
+
+
 
 #endif
